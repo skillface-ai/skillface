@@ -20,7 +20,8 @@ if [ -e "$volume" ]; then
 fi
 
 work=$(mktemp -d)
-trap 'hdiutil detach -quiet -force "$volume" 2>/dev/null || true; rm -rf "$work"' EXIT
+staging=Skillface-packing-$$
+trap 'for v in "$volume" "/Volumes/$staging"; do hdiutil detach -quiet -force "$v" 2>/dev/null || true; done; rm -rf "$work"' EXIT
 
 mkdir -p "$work/root/.background"
 cp -R "$app" "$work/root/"
@@ -30,10 +31,18 @@ tiffutil -cathidpicheck "$here/background.png" "$here/background@2x.png" -out "$
 
 # Room for what Finder writes on top of the app.
 size=$(($(du -sm "$work/root" | cut -f1) + 16))m
-hdiutil create -quiet -volname "$name" -srcfolder "$work/root" -fs HFS+ -format UDRW -size "$size" -ov "$work/rw.dmg"
-hdiutil attach -quiet -readwrite -noverify -noautoopen -mountpoint "$volume" "$work/rw.dmg"
+# macOS can refuse writes to /Volumes/Skillface/Skillface.app on a Mac that has opened an earlier
+# Skillface dmg (App Management guards the path it remembers), so the app goes in under another
+# name and the disk is renamed once nothing is left to write inside the app.
+chmod -R go-w "$work/root"
+hdiutil create -volname "$staging" -srcfolder "$work/root" -fs HFS+ -format UDRW -size "$size" -ov "$work/rw.dmg"
+hdiutil attach -quiet -readwrite -noverify -noautoopen -mountpoint "/Volumes/$staging" "$work/rw.dmg"
+diskutil quiet rename "/Volumes/$staging" "$name"
+# Attached again so it mounts where its new name says, which is where Finder looks.
+hdiutil detach -quiet "/Volumes/$staging" 2>/dev/null || hdiutil detach -quiet "$volume"
+hdiutil attach -quiet -readwrite -noverify -noautoopen "$work/rw.dmg"
+test -d "$volume"
 osascript "$here/layout.applescript" "$name"
-chmod -R go-w "$volume" 2>/dev/null || true
 sync
 
 # Finder can hold the disk for a moment after closing its window.
