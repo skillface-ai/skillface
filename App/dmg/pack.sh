@@ -1,6 +1,6 @@
 #!/bin/sh
 # pack.sh APP OUT: Skillface.app as a dmg that opens like an installer: a 600x400 window on
-# background.png: the app on the left, its line of sight, and Applications on the right.
+# background.png: the app on the left, an arrow, and Applications on the right.
 #
 # Finder is the only thing that writes a window's layout (.DS_Store) without a dependency, so the
 # image is made writable, mounted where Finder sees it, laid out by layout.applescript, then
