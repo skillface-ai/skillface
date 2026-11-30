@@ -1,5 +1,5 @@
 -- The installer window: no toolbar, 600x400 of content on the background, 128pt icons placed on
--- background.svg's arrow. Run by pack.sh with the mounted disk's name.
+-- background.svg's drop target. Run by pack.sh with the mounted disk's name.
 on run argv
 	set diskName to item 1 of argv
 	tell application "Finder"
