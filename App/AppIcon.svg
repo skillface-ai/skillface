@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Skillface">
+  <!-- The app icon, from the brand's logo/icon.svg: the mark on the macOS icon grid (tile at 80%).
+       The eye is always lighter than the tile. AppIcon.icns is this, rendered. -->
+  <path fill="#15141A" d="M37.52 10H62.48C70.41 10 74.37 10 78.63 11.35C83.29 13.04 86.96 16.71 88.65 21.37C90 25.63 90 29.59 90 37.52V62.48C90 70.41 90 74.37 88.65 78.63C86.96 83.29 83.29 86.96 78.63 88.65C74.37 90 70.41 90 62.48 90H37.52C29.59 90 25.63 90 21.37 88.65C16.71 86.96 13.04 83.29 11.35 78.63C10 74.37 10 70.41 10 62.48V37.52C10 29.59 10 25.63 11.35 21.37C13.04 16.71 16.71 13.04 21.37 11.35C25.63 10 29.59 10 37.52 10Z"/>
+  <circle cx="56" cy="44" r="22" fill="#F6F6F2"/>
+  <circle cx="61.66" cy="38.34" r="10" fill="#15141A"/>
+</svg>

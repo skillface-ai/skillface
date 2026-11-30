@@ -84,6 +84,9 @@ make app      # .build/app/Skillface.app
 make dist     # .build/dist/Skillface-<version>.dmg, its sha256, and the same dmg as Skillface.dmg
 ```
 
+`make dist` has Finder lay out the installer window, so its first run asks to let your terminal
+control Finder.
+
 Every push and pull request runs `make check` and `make dist` on GitHub. To release, set the version in
 `App/Info.plist`, commit, and push the tag `v<version>`: the dmg is published as a GitHub release.
 It is also there as `Skillface.dmg`, so
