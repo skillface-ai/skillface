@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
-  <!-- The dmg's window: Paper on the icon's 20-unit dot grid, a SKILL.md riding along an arrow from the app (160,185) to
+  <!-- The dmg's window: Paper on the icon's 20-unit dot grid, a stack of skills riding along an arrow from the app (160,185) to
        Applications (440,185) in the dashed drop target Home uses, and the instruction as an agent's
        prompt. The .DS_Store places the icons, not this. Text in Geist Mono, the brand's code face. -->
   <defs>
@@ -16,15 +16,15 @@
     <path d="M244 185 H344"/>
     <path d="M328 169 L344 185 L328 201"/>
   </g>
-  <!-- A skill along for the ride: a small SKILL.md over the arrow, moving right. -->
-  <g transform="translate(296 128) rotate(-8)">
-    <path d="M-17 -22 H9 L17 -14 V22 H-17 Z" fill="#FFFFFF" stroke="#15141A" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M9 -22 V-14 H17" fill="none" stroke="#15141A" stroke-width="1.5" stroke-linejoin="round"/>
-    <text x="-11" y="-8" font-family="'Geist Mono', 'SF Mono', Menlo, monospace" font-size="6.5" font-weight="600" fill="#15141A">.md</text>
-    <g fill="#DAD9D2">
-      <rect x="-11" y="0" width="22" height="3" rx="1.5"/>
-      <rect x="-11" y="7" width="17" height="3" rx="1.5"/>
-      <rect x="-11" y="14" width="20" height="3" rx="1.5"/>
+  <!-- Skills along for the ride: a small stack of cards over the arrow, moving right. -->
+  <g transform="translate(298 130) rotate(-6)" stroke="#15141A" stroke-width="1.5" stroke-linejoin="round">
+    <rect x="-18" y="-10" width="44" height="30" rx="5" fill="#F6F6F2"/>
+    <rect x="-22" y="-15" width="44" height="30" rx="5" fill="#FFFFFF"/>
+    <rect x="-26" y="-20" width="44" height="30" rx="5" fill="#FFFFFF"/>
+    <text x="-20" y="-8" stroke="none" font-family="'Geist Mono', 'SF Mono', Menlo, monospace" font-size="7.5" font-weight="600" fill="#15141A">skills</text>
+    <g stroke="none" fill="#DAD9D2">
+      <rect x="-20" y="-2" width="30" height="3" rx="1.5"/>
+      <rect x="-20" y="4" width="22" height="3" rx="1.5"/>
     </g>
   </g>
   <g stroke="#15141A" stroke-width="1.5" stroke-linecap="round">
