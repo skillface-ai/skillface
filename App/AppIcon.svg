@@ -1,15 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Skillface">
-  <!-- The app icon, from the brand's logo-v7 icon.svg (the highlight variant): tile at 80% of the
-       canvas (macOS grid), continuous corners. Matte, no gloss. AppIcon.icns is this, rendered. -->
-  <defs>
-    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2D2C36"/><stop offset="1" stop-color="#121116"/></linearGradient>
-    <radialGradient id="eye" cx=".62" cy=".36" r=".75"><stop offset=".55" stop-color="#FBFBF8"/><stop offset="1" stop-color="#DEDED6"/></radialGradient>
-  </defs>
-  <path fill="url(#tile)" d="M37.52 10H62.48C70.41 10 74.37 10 78.63 11.35C83.29 13.04 86.96 16.71 88.65 21.37C90 25.63 90 29.59 90 37.52V62.48C90 70.41 90 74.37 88.65 78.63C86.96 83.29 83.29 86.96 78.63 88.65C74.37 90 70.41 90 62.48 90H37.52C29.59 90 25.63 90 21.37 88.65C16.71 86.96 13.04 83.29 11.35 78.63C10 74.37 10 70.41 10 62.48V37.52C10 29.59 10 25.63 11.35 21.37C13.04 16.71 16.71 13.04 21.37 11.35C25.63 10 29.59 10 37.52 10Z"/>
-  <path fill="none" stroke="#FFFFFF" stroke-opacity=".07" stroke-width=".6" d="M37.61 10.3H62.39C70.25 10.3 74.19 10.3 78.42 11.64C83.04 13.32 86.68 16.96 88.36 21.58C89.7 25.81 89.7 29.75 89.7 37.61V62.39C89.7 70.25 89.7 74.19 88.36 78.42C86.68 83.04 83.04 86.68 78.42 88.36C74.19 89.7 70.25 89.7 62.39 89.7H37.61C29.75 89.7 25.81 89.7 21.58 88.36C16.96 86.68 13.32 83.04 11.64 78.42C10.3 74.19 10.3 70.25 10.3 62.39V37.61C10.3 29.75 10.3 25.81 11.64 21.58C13.32 16.96 16.96 13.32 21.58 11.64C25.81 10.3 29.75 10.3 37.61 10.3Z"/>
-  <circle cx="56" cy="44.7" r="22.5" fill="#000000" fill-opacity=".35"/>
-  <circle cx="56" cy="44" r="22" fill="url(#eye)"/>
-  <circle cx="61.66" cy="38.34" r="10" fill="#5546FF"/>
-  <circle cx="61.66" cy="38.34" r="5" fill="#15141A"/>
-  <circle cx="65.33" cy="34.67" r="2.8" fill="#FFFFFF"/>
+  <!-- The app icon in black and white: logo-v7's highlight mark (alternates/b-highlight.svg) on the
+       macOS icon grid, tile at 80% of the canvas, with Paper filling the eye and the highlight.
+       AppIcon.icns is this, rendered. -->
+  <path fill="#15141A" d="M37.52 10H62.48C70.41 10 74.37 10 78.63 11.35C83.29 13.04 86.96 16.71 88.65 21.37C90 25.63 90 29.59 90 37.52V62.48C90 70.41 90 74.37 88.65 78.63C86.96 83.29 83.29 86.96 78.63 88.65C74.37 90 70.41 90 62.48 90H37.52C29.59 90 25.63 90 21.37 88.65C16.71 86.96 13.04 83.29 11.35 78.63C10 74.37 10 70.41 10 62.48V37.52C10 29.59 10 25.63 11.35 21.37C13.04 16.71 16.71 13.04 21.37 11.35C25.63 10 29.59 10 37.52 10Z"/>
+  <circle cx="56" cy="44" r="22" fill="#F6F6F2"/>
+  <circle cx="61.66" cy="38.34" r="10" fill="#15141A"/>
+  <circle cx="65.26" cy="34.74" r="2.8" fill="#F6F6F2"/>
 </svg>
