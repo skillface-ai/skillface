@@ -1,6 +1,6 @@
 #!/bin/sh
-# pack.sh APP OUT: Skillface.app as a dmg that opens like an installer: a 600x400 window on
-# background.png: the app on the left, its line of sight, and Applications on the right.
+# pack.sh APP OUT: Skillface.app as a dmg that opens like an installer: a plain 600x400 window,
+# the app on the left and Applications on the right.
 #
 # Finder is the only thing that writes a window's layout (.DS_Store) without a dependency, so the
 # image is made writable, mounted where Finder sees it, laid out by layout.applescript, then
@@ -23,11 +23,9 @@ work=$(mktemp -d)
 staging=Skillface-packing-$$
 trap 'for v in "$volume" "/Volumes/$staging"; do hdiutil detach -quiet -force "$v" 2>/dev/null || true; done; rm -rf "$work"' EXIT
 
-mkdir -p "$work/root/.background"
+mkdir -p "$work/root"
 cp -R "$app" "$work/root/"
 ln -s /Applications "$work/root/Applications"
-# One file for both kinds of screen: Finder picks the 2x picture on Retina.
-tiffutil -cathidpicheck "$here/background.png" "$here/background@2x.png" -out "$work/root/.background/background.tiff"
 
 # Room for what Finder writes on top of the app.
 size=$(($(du -sm "$work/root" | cut -f1) + 16))m

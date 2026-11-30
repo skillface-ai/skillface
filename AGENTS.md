@@ -27,8 +27,8 @@ to come back to. README.md has the product and the flow.
   dark; `InterfaceView` is the one web view, and an app's page follows the Mac's appearance.
 - `Sources/Skillface/main.swift`: the app.
 - `App/`: what `make app` and `make dist` pack. `Info.plist`; `AppIcon.icns`, rendered from
-  `AppIcon.svg` (the brand's app icon); `dmg/`, the installer window: `background.svg` rendered at
-  1x and 2x, laid out by Finder through `pack.sh` and `layout.applescript`.
+  `AppIcon.svg` (the brand's app icon); `dmg/`, the installer window, laid out by Finder through
+  `pack.sh` and `layout.applescript`.
 - `Sources/Shots/`: dev-only, draws every screen offscreen on sample data.
 - `Tests/SkillfaceCoreTests/`: on a throwaway home and a stand-in for Claude Code. `LiveTests` is the
   whole flow on the real one, only when asked for.
