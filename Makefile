@@ -18,9 +18,10 @@ HARDENED = $(if $(filter -,$(SIGN)),,--options runtime --timestamp)
 
 app: ## the release build as .build/app/Skillface.app, signed by SIGN (ad-hoc unless given)
 	swift build -c release --product skillface
-	rm -rf $(APP) && mkdir -p $(APP)/Contents/MacOS
+	rm -rf $(APP) && mkdir -p $(APP)/Contents/MacOS $(APP)/Contents/Resources
 	cp .build/release/skillface $(APP)/Contents/MacOS/
 	cp App/Info.plist $(APP)/Contents/
+	cp App/AppIcon.icns $(APP)/Contents/Resources/
 	codesign --force $(HARDENED) --sign "$(SIGN)" $(APP)
 	@echo "built $(CURDIR)/$(APP)"
 
@@ -37,10 +38,8 @@ version: ## the version in App/Info.plist
 	@echo $(VERSION)
 
 dist: app ## the app in .build/dist/Skillface-<version>.dmg, with its sha256, and as Skillface.dmg
-	rm -rf $(DIST) && mkdir -p $(DIST)/dmg
-	cp -R $(APP) $(DIST)/dmg/ && ln -s /Applications $(DIST)/dmg/Applications
-	hdiutil create -quiet -volname Skillface -srcfolder $(DIST)/dmg -format UDZO -ov $(DMG)
-	rm -rf $(DIST)/dmg
+	rm -rf $(DIST) && mkdir -p $(DIST)
+	App/dmg/pack.sh $(APP) $(DMG)
 	$(if $(filter -,$(SIGN)),,codesign --timestamp --sign "$(SIGN)" $(DMG))
 	$(SUM)
 	$(LATEST)
