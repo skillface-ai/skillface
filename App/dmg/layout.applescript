@@ -15,8 +15,8 @@ on run argv
 			set icon size of options to 128
 			set text size of options to 13
 			set background picture of options to file ".background:background.tiff"
-			set position of item "Skillface.app" of container window to {160, 190}
-			set position of item "Applications" of container window to {440, 190}
+			set position of item "Skillface.app" of container window to {160, 215}
+			set position of item "Applications" of container window to {440, 215}
 			-- Closing and reopening is what makes Finder write .DS_Store.
 			close
 			open
