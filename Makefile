@@ -29,23 +29,28 @@ VERSION = $(shell plutil -extract CFBundleShortVersionString raw App/Info.plist)
 DIST = .build/dist
 DMG = $(DIST)/Skillface-$(VERSION).dmg
 SUM = cd $(DIST) && shasum -a 256 $(notdir $(DMG)) > $(notdir $(DMG)).sha256
+# The same dmg under a name that never changes, so releases/latest/download/Skillface.dmg always
+# works for skillface.dev's button. Copied again after notarize, so it carries the stapled ticket.
+LATEST = cp $(DMG) $(DIST)/Skillface.dmg
 
 version: ## the version in App/Info.plist
 	@echo $(VERSION)
 
-dist: app ## the app in .build/dist/Skillface-<version>.dmg, with its sha256
+dist: app ## the app in .build/dist/Skillface-<version>.dmg, with its sha256, and as Skillface.dmg
 	rm -rf $(DIST) && mkdir -p $(DIST)/dmg
 	cp -R $(APP) $(DIST)/dmg/ && ln -s /Applications $(DIST)/dmg/Applications
 	hdiutil create -quiet -volname Skillface -srcfolder $(DIST)/dmg -format UDZO -ov $(DMG)
 	rm -rf $(DIST)/dmg
 	$(if $(filter -,$(SIGN)),,codesign --timestamp --sign "$(SIGN)" $(DMG))
 	$(SUM)
+	$(LATEST)
 	@echo "packed $(CURDIR)/$(DMG)"
 
 notarize: ## have Apple check the dmg, so it opens without a warning: NOTARY_KEY (a .p8), NOTARY_KEY_ID, NOTARY_ISSUER
 	xcrun notarytool submit $(DMG) --key "$(NOTARY_KEY)" --key-id "$(NOTARY_KEY_ID)" --issuer "$(NOTARY_ISSUER)" --wait
 	xcrun stapler staple $(DMG)
 	$(SUM)
+	$(LATEST)
 
 help: ## every target
 	@grep -E '^[a-z]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-9s %s\n", $$1, $$2}'
