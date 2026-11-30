@@ -81,11 +81,13 @@ make run      # open Skillface
 make check    # build + test
 make shots    # .build/shots/*.png, every screen on sample data
 make app      # .build/app/Skillface.app
-make dist     # .build/dist/Skillface-<version>.dmg and its sha256
+make dist     # .build/dist/Skillface-<version>.dmg, its sha256, and the same dmg as Skillface.dmg
 ```
 
 Every push and pull request runs `make check` and `make dist` on GitHub. To release, set the version in
 `App/Info.plist`, commit, and push the tag `v<version>`: the dmg is published as a GitHub release.
+It is also there as `Skillface.dmg`, so
+`https://github.com/skillface-ai/skillface/releases/latest/download/Skillface.dmg` is always the latest.
 
 A release opens without a Gatekeeper warning only when it is signed with a Developer ID and notarized
 by Apple, which the release does once the repository has these secrets (it is ad-hoc signed without them):
